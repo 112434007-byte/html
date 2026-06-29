@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshCart Grocery Store</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div id="auth-screen" class="screen">
+        <div class="auth-card">
+            <h2>Grocery Store Login</h2>
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="username">Username (Exactly 5 characters):</label>
+                    <input type="text" id="username" required minlength="5" maxlength="5" placeholder="e.g., user1">
+                </div>
+                <div class="input-group">
+                    <label for="password">Password (Exactly 8 characters):</label>
+                    <input type="password" id="password" required minlength="8" maxlength="8" placeholder="e.g., 12345678">
+                </div>
+                <button type="submit" class="btn">Login / Register</button>
+            </form>
+            <div class="db-preview">
+                <strong>Mock JSON DB State:</strong>
+                <pre id="json-db-view">[]</pre>
+            </div>
+        </div>
+    </div>
+
+    <div id="store-screen" class="screen hidden">
+        <header>
+            <div class="header-container">
+                <h1>🍉 FreshCart</h1>
+                <div class="user-status">
+                    Welcome, <span id="display-username">Guest</span>! 
+                    <button id="logout-btn" class="btn btn-danger">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="store-container">
+            <section class="products-section">
+                <h2>Our Items</h2>
+                <div id="product-grid" class="grid">
+                    </div>
+            </section>
+
+            <aside class="cart-section">
+                <h2>Your Cart</h2>
+                <div id="cart-items">
+                    <p class="empty-msg">Your cart is empty.</p>
+                </div>
+                <hr>
+                <div class="cart-total">
+                    <strong>Total: $<span id="cart-total-val">0.00</span></strong>
+                </div>
+                <button id="checkout-btn" class="btn">Checkout</button>
+            </aside>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
